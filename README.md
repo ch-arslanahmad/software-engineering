@@ -1,19 +1,52 @@
-<h1 align ='center'>UML</h1>
+<h1 align ='center'>Unified Modeling Language (UML) Tutorial</h1>
 
-United Modeling Language **(UML)** is a graphical object oriented language which provides a way to visualize application/software architecture as a design of a system.
+United Modeling Language **(UML)** is a graphical general language (often used in OOP) which provides a way to visualize application/software architecture as a design of a system.
+
+It's basically a blueprint not of a house but a software.
+
+## Why use UML?
+- Gives your program structure, so you know based on how a program will flow.
+- Easier to (understand) explain your idea visually.
+- It helps visualize complex systems in an software.
+- Helpful in finding design & logic flaws.
 
 
-You can make **UML**:
-- By drawing on a piece of paper.
+## Types of UML
+As you know UML includes different kinds of diagram with different rules:
+<details>
+  <summary>List of UML types></summary>
+  
+1. Class diagram
+2. Object diagram 
+3. Use case diagram
+4. Sequence diagram 
+5. Collaboration diagram
+6. Statechart diagram 
+7. Activity diagram 
+8. Component diagram 
+9. Deployment diagram
+ 
+</details>
+
+> [!Note]
+> Don't try to learn every UML diagram type at once. Master Class Diagrams first, then expand your knowledge.
+
+## Prerequisites
+You can make **UML** either:
+- By drawing on a piece of paper (easiest and simple).
 - Using Graphic Tools like _**draw.io**_.
-- Using graphic languages like **Mermaid**:
-- **Mermaid** basically provides a coding way to graphically represent systems e.g., Markdown but for software design.
+- ⭐ Using graphic languages like **Mermaid**:
+
+**Mermaid** basically provides a coding way to graphically represent systems e.g., Markdown but for software design, best for a start.
+
+- Use UML specific graphic languages like **PlantUML**
+Even though _Mermaid is more intiuitive, it does not support all UML diagrams or flowcharts_, so there you can insteal use **PlantUML**.
 
 > [!important]
-> Mermaid works in Markdown of Github as well.
+> Mermaid works directly in Markdown of Github making it perfect for documenting your project.
 
-
-
+### Example:
+This is a class diagram of Animals (Dog & Cat).
 
 ```mermaid
 classDiagram
@@ -39,81 +72,64 @@ int age
   Animal <-- Cat
 
   ```
+
 ---
 
-<br>
-<h2 align ='center'>Basic Rules of UML</h2>
-
-
+<h2 align ='center'>Basic Rules of UML (Class Diagrams)</h2>
 They are as following,
-#### 1. Modifiers
-`-` represents a **private** modifier.
-`+` represents a **public** modifier.
-`#` represents a **protected** modifier.
 
+## Modifiers
+| Symbol | Modifier | My Memory Trick |
+|--------|----------|-----------------|
+| `-` | Private | "Minus" = "Take away" = Hidden |
+| `+` | Public | "Plus" = "Add/Share" = Open to all |
+| `#` | Protected | "Hash" = "Family only" = Subclasses |
 
 For _Abstract methods_ you italicize them, like for _`run()`_.
 
-#### 2. DataTypes
-- You write only datatypes or variables in methods,
-i.e., `int age`, int `calculateSpeed()`
-Inside of methods in arguments or parameter variables, you only write its datatype not variable name e.g., `speed(int)`;
-Adding semicolons is not necessary.
+## DataTypes
+- You write only datatypes of variables or methods,
+i.e., `int age`, `int calculateSpeed()`
+- The Methods arguments/parameter variables should be datatype not a variable name e.g., `int getSpeed(int)`
+- Adding semicolons is not necessary.
 
-#### 3. Relations
-You use lines to represent relations:
+## Relationships - The Heart of Class UML
+This took me the longest to understand. Here's the simplified explanation:
 
-  **3.1. Inheritance:**
-
-Arrow line( →) represents Inheritance.
-- Puppy inherits from Dog.
+### 1. Inheritance (→)
+- _`Is-a` relationship_
 
 ```mermaid
 classDiagram
  class Dog {
-
-
  }
- class Puppy {
-
-
+ class Animal {
  }
 
-
- Dog <-- Puppy
-
-
-
-
+ Dog <-- Animal
 
 ```
 
+A Dog IS AN Animal (gets all Animal properties + its own)
 
+### 2. Composition ( ◆– )
 
-
-  **3.2. Composition:**
-
-Line with filled diamond shape ( ◆– ) represents composition (has-a relationship) with full dependency, i.e., cannot exist without the other.
-- A car has wheels, A car cannot exist without wheels.
+- _`Has-a` or Cannot exist without_ relationship
 
 ```mermaid
 classDiagram
-    class Car {
+    class House {
     }
-    class Wheel {
+    class Rooms {
     }
 
-    Car *-- Wheel : has
+    House *-- Rooms : has
 
 ```
+ A House has rooms, A room cannot exist without a house.
+### 3. Aggregation (◇–)
 
-  **3.3. Aggregation:**
-
-This is an element or object without full dependency.
-Its symbol is empty diamand shape with line ◇– 
-- A car has passengers
-
-
+- _`Has-a` but can exist independently_ relationship
 ```mermaid
 
 classDiagram
@@ -124,55 +140,77 @@ classDiagram
 
     Car o-- Passenger : has
 ```
+A car has passengers.
+### 4. Association (——)
 
-  **3.4. Association:**
-
-It means connecting what is somewhat related.
-Its symbol is a Plain Line —— 
-- A bank has users.
-
+- _Related by soemthing_ relationship
 ```mermaid
 classDiagram
     class Bank {
     }
-    class User {
+    class Money {
     }
 
-    Bank -- User : has
+    Bank -- Money : has
 
 ```
-
-
-
+A bank has money.
 
 Now you have basics down,
 
-Lets build Practice modeling small systems (Library, Bank).
-I chose, **Bank**.
+### Step-by-Step: Building Your First UML Diagram
 
-## Bank
+Lets build Practice modeling small systems:
+1. Library
+2. Bank
+
+
+
+
+
+I chose, **Banking System**.
+
+#### Step 1: Identifying Main Entities,
+- Bank
+- Users -> `Customers, Admin, Manager`
+
+#### Step 2: Define Properties & Methods (with Access)
+
+For each entity, _**ask**_:
+
+1. What information does it store? (properties)
+2. What can it do? (methods)
+
+The properties & methods of the entities is as follows:
+
+**Bank**
+
 - BranchID
 - Access (from 1-3, lowest to highest access)
+
 **Users**
 
 - ID
 - Username
 - Name
-- password
+- Password
+<!-- methods -->
 - sign_up(String, String)
 - login(String, String)
 
 **Customer**
 
 - balance
+<!-- methods -->
 - Withdraw(int)
 - Deposit(int)
 - seebalance()
 - balancelimit()
 
 **Manager**
-- Branch ID
 
+- Branch ID
+<!-- methods -->
 - approveLoan(int)
 - viewAllAccounts()
 
@@ -182,15 +220,28 @@ I chose, **Bank**.
 - int setAccess()
 - setLimits()
 
+#### Step 3: Identify Relationships
 
-**Logic:** A Bank has _Abstract_ Users which may be Customer, Manager, Admin.
-A bank must have a BranchID and access to users defined/declared. Then defined that the customer & manager can do transactions & administration of the bank respectively while the admin has absolute control.
+_**Ask yourself:**_
+
+1. How do these entities relate to each other?
+2. Who owns what?
+3. What depends on what?
+
+---
+
+**Logic:**
+
+- A Bank has _Abstract_ Users which may be Customer, Manager, Admin.
+- A bank must have a BranchID and defined access to users.
+- The customer can do transactions &
+- manager can do administration in the bank
+- The admin has absolute control of the bank.
 
 
-### Bank UML
 
 Now we have to convert this into UML,
-Using Mermaid,
+We get this:
 
 ```mermaid
 ---
