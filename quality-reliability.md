@@ -32,6 +32,19 @@ Quality and reliability in software are strongly affected by how projects are pl
 - Stakeholder politics
 - Insufficient budget and lack of resources
 - Lack of user participation
+
+Most critical ones:
+
+- Poor requirements
+- Lack of communication
+- Unrealistic goals
+- Bad estimation
+- Weak management
+
+In summary,
+
+70% problems = requirements + communication
+
 ## General issues that affect most software systems
 
 1. **Heterogeneity (Cross-Platform):** Software must work across different devices, operating systems, and networks (for example mobile, desktop, and IoT).

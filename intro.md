@@ -108,10 +108,18 @@ from idea → code → tested product → maintained system.
 ```
 
 These are 4 steps:
-- **specification**, defining constraints (restriction) and requirements (both prerequisites and end-goal)
+- **specification**, defining constraints (restriction) and requirements (both prerequisites and end-goal) with feasibility analysis.
 - **development**, where the software is actually developed and programmed
 - **validation**, the software is tested, unit, integration, module, system, security testing etc.
 - **evolution**, adding of new features, fixing new bugs, updated according to customer and market needs.
 
 Software engineering concerns with all of these concepts from production/development to maintaining the system.
 
+The funadental assumption is:
+- good processes result in good software
+- good processes reduce risk.
+
+Due to this there is a risk that needs to be managed so that unwanted or unplanned don't happen, for that the following questions need to be answered:
+
+1. What can go wrong in a software project?
+2. How can that risk be reduced?
